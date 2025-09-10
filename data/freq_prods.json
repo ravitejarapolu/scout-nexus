@@ -1,0 +1,53 @@
+{
+  "products": [
+    [
+      {
+        "id": "1",
+        "sku": "10346740",
+        "name": "Samsung 23 cu. ft. Bespoke 4-Door Flex Counter Depth Refrigerator with Beverage Center in White Glass",
+        "price": 332410,
+        "shippingInfo": "Shipped in 1 day",
+        "orderFrequency": "Ordered 6k+ times",
+        "uom": "EA",
+        "vendor": "Ferguson",
+        "stockStatus": "I",
+        "stockLevel": "0",
+        "rating": "4.9",
+        "isRecommended": "FALSE",
+        "image": "https://i.ferg-img.com/i/fergusonprod/10346740_12839177_primary?fmt=auto"
+      },
+      {
+        "id": "2",
+        "sku": "9918632",
+        "name": "Whirlpool 30 in. 4-Burner Gas Freestanding Range with Broiler Drawer in Stainless Steel",
+        "price": 69209,
+        "category": "Stoves",
+        "shippingInfo": "Shipped in 13 days",
+        "orderFrequency": "Ordered 2k+ times",
+        "uom": "EA",
+        "vendor": "Ferguson",
+        "stockStatus": "I",
+        "stockLevel": "0",
+        "rating": "4.1",
+        "isRecommended": "FALSE",
+        "image": "https://i.ferg-img.com/i/fergusonprod/9918632_3245992_primary?fmt=auto&w=250"
+      },
+      {
+        "id": "3",
+        "sku": "8026759",
+        "name": "GE® 28 in. 7.8 cu. ft. Electric Front Load Dryer in Satin Nickel",
+        "price": 84897,
+        "category": "Washer",
+        "shippingInfo": "Shipped in 14 days",
+        "orderFrequency": "Ordered 1k+ times",
+        "uom": "EA",
+        "vendor": "Ferguson",
+        "stockStatus": "I",
+        "stockLevel": "0",
+        "rating": "4.2",
+        "isRecommended": "FALSE",
+        "image": "https://i.ferg-img.com/i/fergusonprod/8026759_5981135_primary?fmt=auto&w=250"
+      }
+    ]
+  ]
+}

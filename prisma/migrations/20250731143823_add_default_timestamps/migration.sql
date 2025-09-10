@@ -1,0 +1,3 @@
+-- AlterTable
+ALTER TABLE "properties" ALTER COLUMN "last_sync_at" SET DEFAULT CURRENT_TIMESTAMP,
+ALTER COLUMN "last_budget_sync_at" SET DEFAULT CURRENT_TIMESTAMP;

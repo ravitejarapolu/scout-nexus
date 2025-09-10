@@ -1,0 +1,31 @@
+property_id,unit_id,unit_number,unit_description,building_id,building_number,building_name,floorplan_id,floorplan_name,adr1,adr2,city,state,zip,county,country,gross_sqft,rentable_sqft,market_rent,maximum_occs,available,available_date,sync_date
+01aa57a1-f32f-4ac0-a021-6e9614081dee,UNIT101,101,1 Bedroom Apartment,BUILD001,1,Building A,FLOOR001,1BR Standard,123 Main St,Apt 101,New York,NY,10001,Manhattan,US,650,650,1200,2,true,2024-01-15,2024-01-10
+01aa57a1-f32f-4ac0-a021-6e9614081dee,UNIT102,102,2 Bedroom Apartment,BUILD001,1,Building A,FLOOR002,2BR Standard,123 Main St,Apt 102,New York,NY,10001,Manhattan,US,950,950,1800,4,true,2024-01-20,2024-01-10
+01aa57a1-f32f-4ac0-a021-6e9614081dee,UNIT103,103,Studio Apartment,BUILD001,1,Building A,FLOOR003,Studio,123 Main St,Apt 103,New York,NY,10001,Manhattan,US,450,450,900,1,false,2024-02-01,2024-01-10
+01aa57a1-f32f-4ac0-a021-6e9614081dee,UNIT201,201,1 Bedroom Apartment,BUILD002,2,Building B,FLOOR004,1BR Deluxe,456 Park Ave,Apt 201,New York,NY,10022,Manhattan,US,700,700,1400,2,true,2024-01-25,2024-01-12
+01aa57a1-f32f-4ac0-a021-6e9614081dee,UNIT202,202,2 Bedroom Apartment,BUILD002,2,Building B,FLOOR005,2BR Deluxe,456 Park Ave,Apt 202,New York,NY,10022,Manhattan,US,1100,1100,2200,4,true,2024-01-30,2024-01-12
+01aa57a1-f32f-4ac0-a021-6e9614081dee,UNIT203,203,3 Bedroom Apartment,BUILD002,2,Building B,FLOOR006,3BR Deluxe,456 Park Ave,Apt 203,New York,NY,10022,Manhattan,US,1400,1400,3200,6,false,2024-02-15,2024-01-12
+01aa57a1-f32f-4ac0-a021-6e9614081dee,UNIT301,301,Studio Apartment,BUILD003,3,Building C,FLOOR007,Studio Basic,789 Broadway,Apt 301,New York,NY,10003,Manhattan,US,400,400,800,1,true,2024-01-18,2024-01-14
+01aa57a1-f32f-4ac0-a021-6e9614081dee,UNIT302,302,1 Bedroom Apartment,BUILD003,3,Building C,FLOOR008,1BR Basic,789 Broadway,Apt 302,New York,NY,10003,Manhattan,US,600,600,1100,2,true,2024-01-22,2024-01-14
+01aa57a1-f32f-4ac0-a021-6e9614081dee,UNIT303,303,2 Bedroom Apartment,BUILD003,3,Building C,FLOOR009,2BR Basic,789 Broadway,Apt 303,New York,NY,10003,Manhattan,US,900,900,1600,4,false,2024-02-10,2024-01-14
+01aa57a1-f32f-4ac0-a021-6e9614081dee,UNIT401,401,Penthouse Suite,BUILD004,4,Building D,FLOOR010,Penthouse,321 5th Ave,Apt 401,New York,NY,10016,Manhattan,US,2000,2000,5000,4,true,2024-01-28,2024-01-16
+01aa57a1-f32f-4ac0-a021-6e9614081dee,UNIT402,402,1 Bedroom Apartment,BUILD004,4,Building D,FLOOR011,1BR Premium,321 5th Ave,Apt 402,New York,NY,10016,Manhattan,US,750,750,1500,2,true,2024-01-25,2024-01-16
+01aa57a1-f32f-4ac0-a021-6e9614081dee,UNIT403,403,2 Bedroom Apartment,BUILD004,4,Building D,FLOOR012,2BR Premium,321 5th Ave,Apt 403,New York,NY,10016,Manhattan,US,1200,1200,2400,4,false,2024-02-05,2024-01-16
+01aa57a1-f32f-4ac0-a021-6e9614081dee,UNIT501,501,Studio Apartment,BUILD005,5,Building E,FLOOR013,Studio Modern,654 3rd Ave,Apt 501,New York,NY,10017,Manhattan,US,500,500,950,1,true,2024-01-20,2024-01-18
+01aa57a1-f32f-4ac0-a021-6e9614081dee,UNIT502,502,1 Bedroom Apartment,BUILD005,5,Building E,FLOOR014,1BR Modern,654 3rd Ave,Apt 502,New York,NY,10017,Manhattan,US,650,650,1300,2,true,2024-01-25,2024-01-18
+01aa57a1-f32f-4ac0-a021-6e9614081dee,UNIT503,503,2 Bedroom Apartment,BUILD005,5,Building E,FLOOR015,2BR Modern,654 3rd Ave,Apt 503,New York,NY,10017,Manhattan,US,1000,1000,1900,4,false,2024-02-12,2024-01-18
+01aa57a1-f32f-4ac0-a021-6e9614081dee,UNIT601,601,Accessible Studio,BUILD006,6,Building F,FLOOR016,Studio Accessible,987 2nd Ave,Apt 601,New York,NY,10022,Manhattan,US,450,450,850,1,true,2024-01-22,2024-01-20
+01aa57a1-f32f-4ac0-a021-6e9614081dee,UNIT602,602,Accessible 1BR,BUILD006,6,Building F,FLOOR017,1BR Accessible,987 2nd Ave,Apt 602,New York,NY,10022,Manhattan,US,600,600,1200,2,true,2024-01-28,2024-01-20
+01aa57a1-f32f-4ac0-a021-6e9614081dee,UNIT603,603,2 Bedroom Apartment,BUILD006,6,Building F,FLOOR018,2BR Standard,987 2nd Ave,Apt 603,New York,NY,10022,Manhattan,US,950,950,1700,4,false,2024-02-08,2024-01-20
+01aa57a1-f32f-4ac0-a021-6e9614081dee,UNIT701,701,Luxury Studio,BUILD007,7,Building G,FLOOR019,Studio Luxury,147 1st Ave,Apt 701,New York,NY,10003,Manhattan,US,550,550,1200,1,true,2024-01-24,2024-01-22
+01aa57a1-f32f-4ac0-a021-6e9614081dee,UNIT702,702,Luxury 1BR,BUILD007,7,Building G,FLOOR020,1BR Luxury,147 1st Ave,Apt 702,New York,NY,10003,Manhattan,US,800,800,1800,2,true,2024-01-30,2024-01-22
+01aa57a1-f32f-4ac0-a021-6e9614081dee,UNIT703,703,Luxury 2BR,BUILD007,7,Building G,FLOOR021,2BR Luxury,147 1st Ave,Apt 703,New York,NY,10003,Manhattan,US,1300,1300,2800,4,false,2024-02-14,2024-01-22
+01aa57a1-f32f-4ac0-a021-6e9614081dee,UNIT801,801,Basic Studio,BUILD008,8,Building H,FLOOR022,Studio Basic,258 4th Ave,Apt 801,New York,NY,10003,Manhattan,US,400,400,750,1,true,2024-01-26,2024-01-24
+01aa57a1-f32f-4ac0-a021-6e9614081dee,UNIT802,802,Basic 1BR,BUILD008,8,Building H,FLOOR023,1BR Basic,258 4th Ave,Apt 802,New York,NY,10003,Manhattan,US,550,550,1100,2,true,2024-01-28,2024-01-24
+01aa57a1-f32f-4ac0-a021-6e9614081dee,UNIT803,803,Basic 2BR,BUILD008,8,Building H,FLOOR024,2BR Basic,258 4th Ave,Apt 803,New York,NY,10003,Manhattan,US,900,900,1600,4,false,2024-02-10,2024-01-24
+01aa57a1-f32f-4ac0-a021-6e9614081dee,UNIT901,901,Premium Studio,BUILD009,9,Building I,FLOOR025,Studio Premium,369 6th Ave,Apt 901,New York,NY,10014,Manhattan,US,500,500,1100,1,true,2024-01-30,2024-01-26
+01aa57a1-f32f-4ac0-a021-6e9614081dee,UNIT902,902,Premium 1BR,BUILD009,9,Building I,FLOOR026,1BR Premium,369 6th Ave,Apt 902,New York,NY,10014,Manhattan,US,700,700,1600,2,true,2024-02-02,2024-01-26
+01aa57a1-f32f-4ac0-a021-6e9614081dee,UNIT903,903,Premium 2BR,BUILD009,9,Building I,FLOOR027,2BR Premium,369 6th Ave,Apt 903,New York,NY,10014,Manhattan,US,1100,1100,2400,4,false,2024-02-16,2024-01-26
+01aa57a1-f32f-4ac0-a021-6e9614081dee,UNIT1001,1001,Standard Studio,BUILD010,10,Building J,FLOOR028,Studio Standard,741 7th Ave,Apt 1001,New York,NY,10019,Manhattan,US,450,450,800,1,true,2024-02-01,2024-01-28
+01aa57a1-f32f-4ac0-a021-6e9614081dee,UNIT1002,1002,Standard 1BR,BUILD010,10,Building J,FLOOR029,1BR Standard,741 7th Ave,Apt 1002,New York,NY,10019,Manhattan,US,600,600,1200,2,true,2024-02-05,2024-01-28
+01aa57a1-f32f-4ac0-a021-6e9614081dee,UNIT1003,1003,Standard 2BR,BUILD010,10,Building J,FLOOR030,2BR Standard,741 7th Ave,Apt 1003,New York,NY,10019,Manhattan,US,950,950,1800,4,false,2024-02-20,2024-01-28

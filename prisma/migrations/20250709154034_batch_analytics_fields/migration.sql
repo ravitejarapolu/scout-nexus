@@ -1,0 +1,4 @@
+-- AlterTable
+ALTER TABLE "Batch" ALTER COLUMN "poCount" DROP DEFAULT,
+ALTER COLUMN "totalSavings" DROP DEFAULT,
+ALTER COLUMN "totalValue" DROP DEFAULT;

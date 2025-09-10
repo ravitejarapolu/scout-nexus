@@ -1,0 +1,526 @@
+{
+    "properties":[
+  {
+    "id": "01",
+    "name": "Atlas At Goodlett",
+    "location": "Memphis, TN",
+    "units": 144
+  },
+  {
+    "id": "02",
+    "name": "Atlas at Legacy 2020",
+    "location": "Gonzales, LA",
+    "units": 212
+  },
+  {
+    "id": "03",
+    "name": "Vista Lake Ned",
+    "location": "Winter Haven, FL",
+    "units": 212
+  },
+  {
+    "id": "04",
+    "name": "Latitude at Richmond Hill",
+    "location": "Savannah, GA",
+    "units": 192
+  },
+  {
+    "id": "05",
+    "name": "The Landing At Greensborough Village",
+    "location": "Jonesboro, AR",
+    "units": 264
+  },
+  {
+    "id": "06",
+    "name": "",
+    "location": "",
+    "units": null
+  },
+  {
+    "id": "07",
+    "name": "Legacy Mill Apartments",
+    "location": "Athens, GA",
+    "units": 352
+  },
+  {
+    "id": "08",
+    "name": "Renaissance at Peachers Mill",
+    "location": "Clarksville, TN",
+    "units": 216
+  },
+  {
+    "id": "09",
+    "name": "Willow Creek",
+    "location": "Jonesboro, AR",
+    "units": 324
+  },
+  {
+    "id": "10",
+    "name": "Willow Creek Townhomes",
+    "location": "Jonesboro, AR",
+    "units": 130
+  },
+  {
+    "id": "11",
+    "name": "The Maynard at 5115 N Sheridan",
+    "location": "Chicago, IL",
+    "units": 216
+  },
+  {
+    "id": "12",
+    "name": "1325 W Wilson Ave",
+    "location": "Chicago, IL",
+    "units": 125
+  },
+  {
+    "id": "13",
+    "name": "Cypress Lake Apartments",
+    "location": "Baton Rouge, LA",
+    "units": 314
+  },
+  {
+    "id": "14",
+    "name": "Cobblestone at Essen",
+    "location": "Baton Rouge, LA",
+    "units": 173
+  },
+  {
+    "id": "15",
+    "name": "Legacy on Lynnfield",
+    "location": "Memphis, TN",
+    "units": 400
+  },
+  {
+    "id": "16",
+    "name": "Atlas at St. George",
+    "location": "Baton Rouge, LA",
+    "units": 312
+  },
+  {
+    "id": "17",
+    "name": "Chapins Landing",
+    "location": "Pensacola, FL",
+    "units": 349
+  },
+  {
+    "id": "18",
+    "name": "The Park",
+    "location": "Mobile, AL",
+    "units": 201
+  },
+  {
+    "id": "19",
+    "name": "The Willows At Shelby Farms",
+    "location": "Memphis, TN",
+    "units": 464
+  },
+  {
+    "id": "20",
+    "name": "Villages Of Cross Creek",
+    "location": "Rogers, AR",
+    "units": 192
+  },
+  {
+    "id": "21",
+    "name": "Courtyards On The Park",
+    "location": "Des Plaines, IL",
+    "units": 918
+  },
+  {
+    "id": "22",
+    "name": "Independence Place",
+    "location": "Clarksville, TN",
+    "units": 228
+  },
+  {
+    "id": "23",
+    "name": "St. Germaine",
+    "location": "Harvey, LA",
+    "units": 552
+  },
+  {
+    "id": "24",
+    "name": "Charlestown of Douglas Hills",
+    "location": "Louisville, KY",
+    "units": 244
+  },
+  {
+    "id": "25",
+    "name": "Lakes at Lincoln",
+    "location": "Greensboro, NC",
+    "units": 616
+  },
+  {
+    "id": "26",
+    "name": "Cypress Pointe",
+    "location": "Louisville, KY",
+    "units": 444
+  },
+  {
+    "id": "27",
+    "name": "Courts at Waterford",
+    "location": "Chattanooga, TN",
+    "units": 318
+  },
+  {
+    "id": "28",
+    "name": "Arbors at Century Center",
+    "location": "Memphis, TN",
+    "units": 420
+  },
+  {
+    "id": "29",
+    "name": "Aspen Lodge",
+    "location": "Overland Park, KS",
+    "units": 298
+  },
+  {
+    "id": "30",
+    "name": "The Landings at Houston Levee",
+    "location": "Cordova, TN",
+    "units": 289
+  },
+  {
+    "id": "31",
+    "name": "Tiger Pointe",
+    "location": "Baton Rouge, LA",
+    "units": 150
+  },
+  {
+    "id": "32",
+    "name": "Ashley Club",
+    "location": "Pensacola, FL",
+    "units": 224
+  },
+  {
+    "id": "33",
+    "name": "Arbor Club",
+    "location": "Pensacola, FL",
+    "units": 168
+  },
+  {
+    "id": "34",
+    "name": "Oakleigh Apartments",
+    "location": "Baton Rouge, LA",
+    "units": 296
+  },
+  {
+    "id": "35",
+    "name": "Hunter's Glen",
+    "location": "Killeen, TX",
+    "units": 152
+  },
+  {
+    "id": "36",
+    "name": "Barrington Parc",
+    "location": "Moody, AL",
+    "units": 96
+  },
+  {
+    "id": "37",
+    "name": "Sherwood Acres",
+    "location": "Baton Rouge, LA",
+    "units": 604
+  },
+  {
+    "id": "38",
+    "name": "Trinity Lakes",
+    "location": "Cordova, TN",
+    "units": 540
+  },
+  {
+    "id": "39",
+    "name": "Casa De Fuentes",
+    "location": "Overland Park, KS",
+    "units": 288
+  },
+  {
+    "id": "40",
+    "name": "Georgian Woods Apartments",
+    "location": "Memphis, TN",
+    "units": 100
+  },
+  {
+    "id": "41",
+    "name": "Farmington Gates",
+    "location": "Germantown, TN",
+    "units": 182
+  },
+  {
+    "id": "42",
+    "name": "Sycamore Lake Apartments",
+    "location": "Memphis, TN",
+    "units": 356
+  },
+  {
+    "id": "43",
+    "name": "Stonehill Apartments",
+    "location": "Killeen, TX",
+    "units": 340
+  },
+  {
+    "id": "44",
+    "name": "Atlas At Lakeview",
+    "location": "Baton Rouge, LA",
+    "units": 360
+  },
+  {
+    "id": "45",
+    "name": "Atlas At Foresthaven",
+    "location": "Baton Rouge, LA",
+    "units": 272
+  },
+  {
+    "id": "46",
+    "name": "Knollwood",
+    "location": "Mobile, AL",
+    "units": 704
+  },
+  {
+    "id": "47",
+    "name": "Breckenridge",
+    "location": "Birmingham, AL",
+    "units": 120
+  },
+  {
+    "id": "48",
+    "name": "Colonial Gardens",
+    "location": "Newark, Delaware",
+    "units": 137
+  },
+  {
+    "id": "49",
+    "name": "The Oaks At Paddock Place",
+    "location": "Clarksville, TN",
+    "units": null
+  },
+  {
+    "id": "50",
+    "name": "Paddock Place",
+    "location": "Clarksville, TN",
+    "units": 240
+  },
+  {
+    "id": "51",
+    "name": "Creekside",
+    "location": "San Angelo, TX",
+    "units": 160
+  },
+  {
+    "id": "52",
+    "name": "Sedgefield",
+    "location": "Florence, SC",
+    "units": 272
+  },
+  {
+    "id": "53",
+    "name": "Wilkeswood Apartments",
+    "location": "Wilkes-Barre, PA",
+    "units": 319
+  },
+  {
+    "id": "54",
+    "name": "The Pines",
+    "location": "Harrisburg, PA",
+    "units": 236
+  },
+  {
+    "id": "55",
+    "name": "Tall Trees",
+    "location": "Scranton, PA",
+    "units": 152
+  },
+  {
+    "id": "56",
+    "name": "Suburban Park Apartments",
+    "location": "York, PA",
+    "units": 231
+  },
+  {
+    "id": "57",
+    "name": "Ashford Place",
+    "location": "Clarksville, TN",
+    "units": 248
+  },
+  {
+    "id": "58",
+    "name": "Royal Palms",
+    "location": "Orlando, FL",
+    "units": 288
+  },
+  {
+    "id": "59",
+    "name": "LaFontenay III",
+    "location": "Louisville, KY",
+    "units": 248
+  },
+  {
+    "id": "60",
+    "name": "Maison De Ville",
+    "location": "Mobile, AL",
+    "units": 347
+  },
+  {
+    "id": "61",
+    "name": "Buena VistaI I & II",
+    "location": "Seminole, FL",
+    "units": 414
+  },
+  {
+    "id": "62",
+    "name": "The Pointe",
+    "location": "Athens, GA",
+    "units": 168
+  },
+  {
+    "id": "63",
+    "name": "Maison Imperial",
+    "location": "Mobile, AL",
+    "units": 56
+  },
+  {
+    "id": "64",
+    "name": "The Maynard at 2529 W Fitch",
+    "location": "Chicago, IL",
+    "units": 60
+  },
+  {
+    "id": "65",
+    "name": "The Maynard at 3451 N Elaine Place",
+    "location": "Chicago, IL",
+    "units": 13
+  },
+  {
+    "id": "66",
+    "name": "The Maynard at 3426 N Elaine Place",
+    "location": "Chicago, IL",
+    "units": 16
+  },
+  {
+    "id": "67",
+    "name": "The Maynard at 3442 N Elaine Place",
+    "location": "Chicago, IL",
+    "units": 12
+  },
+  {
+    "id": "68",
+    "name": "The Maynard at 3434 N Elaine Place",
+    "location": "Chicago, IL",
+    "units": 4
+  },
+  {
+    "id": "69",
+    "name": "The Maynard at 3433 N Elaine Place",
+    "location": "Chicago, IL",
+    "units": 16
+  },
+  {
+    "id": "70",
+    "name": "The Maynard at 3419 N Elaine Place",
+    "location": "Chicago, IL",
+    "units": 57
+  },
+  {
+    "id": "71",
+    "name": "The Maynard at 3414 N Elaine Place",
+    "location": "Chicago, IL",
+    "units": 31
+  },
+  {
+    "id": "72",
+    "name": "The Maynard at 3407 N Elaine Place",
+    "location": "Chicago, IL",
+    "units": 20
+  },
+  {
+    "id": "73",
+    "name": "The Maynard at 3402 N Elaine Place",
+    "location": "Chicago, IL",
+    "units": 6
+  },
+  {
+    "id": "74",
+    "name": "The Maynard at 2545 W Fitch",
+    "location": "Chicago, IL",
+    "units": 60
+  },
+  {
+    "id": "75",
+    "name": "The Maynard at 4014 N Central Park Ave",
+    "location": "Chicago, IL",
+    "units": 31
+  },
+  {
+    "id": "76",
+    "name": "The Maynard at 6351 N Lakewood",
+    "location": "Chicago, IL",
+    "units": 32
+  },
+  {
+    "id": "77",
+    "name": "The Maynard at 3348 W Wilson",
+    "location": "Chicago, IL",
+    "units": 33
+  },
+  {
+    "id": "78",
+    "name": "The Maynard at 7100 N Sheridan",
+    "location": "Chicago, IL",
+    "units": 62
+  },
+  {
+    "id": "79",
+    "name": "135 Crossways Park Drive",
+    "location": "Woodbury, NY",
+    "units": null
+  },
+  {
+    "id": "80",
+    "name": "300 Broadhollow Road",
+    "location": "Melville, NY",
+    "units": null
+  },
+  {
+    "id": "81",
+    "name": "275 Broadhollow Road",
+    "location": "Melville, NY",
+    "units": null
+  },
+  {
+    "id": "82",
+    "name": "90 Merrick Avenue",
+    "location": "East Meadow, NY",
+    "units": null
+  },
+  {
+    "id": "83",
+    "name": "1981 Marcus Avenue",
+    "location": "Lake Success, NY",
+    "units": null
+  },
+  {
+    "id": "84",
+    "name": "1983 Marcus Avenue",
+    "location": "Lake Success, NY",
+    "units": null
+  },
+  {
+    "id": "85",
+    "name": "5545 Murray Avenue",
+    "location": "Memphis, TN",
+    "units": null
+  },
+  {
+    "id": "86",
+    "name": "45 Crossways Park Dr.",
+    "location": "Woodbury, NY",
+    "units": null
+  },
+  {
+    "id": "87",
+    "name": "Fedex/Kinko's",
+    "location": "Cordova, TN",
+    "units": null
+  }
+]
+}

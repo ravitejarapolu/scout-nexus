@@ -1,0 +1,297 @@
+[
+  {
+    "id": "batch-001",
+    "batchNumber": "BP-001",
+    "status": "Sent",
+    "createdAt": "2025-06-28T10:30:00Z",
+    "sentAt": "2025-06-28T10:35:00Z",
+    "viewedAt": null,
+    "scheduledFor": null,
+    "recipientEmail": "accounting@company.com",
+    "total": 15750.50,
+    "savings": 1575.05,
+    "progress": 75,
+    "pos": [
+      {
+        "id": "po-001",
+        "orderNumber": "PO-001",
+        "vendor": "Ferguson",
+        "totalAmount": 3200.00,
+        "savings": 320.00,
+        "propertyName": "Sunrise Apartments",
+        "date": "2025-06-28T09:00:00Z",
+        "batchedAt": "2025-06-28T10:30:00Z"
+      },
+      {
+        "id": "po-002",
+        "orderNumber": "PO-002",
+        "vendor": "HD Supply",
+        "totalAmount": 1850.00,
+        "savings": 185.00,
+        "propertyName": "Oakwood Condos",
+        "date": "2025-06-28T09:15:00Z",
+        "batchedAt": "2025-06-28T10:30:00Z"
+      },
+      {
+        "id": "po-003",
+        "orderNumber": "PO-003",
+        "vendor": "Chadwell Supply",
+        "totalAmount": 2675.50,
+        "savings": 267.55,
+        "propertyName": "Metro Heights",
+        "date": "2025-06-28T09:30:00Z",
+        "batchedAt": "2025-06-28T10:30:00Z"
+      },
+      {
+        "id": "po-004",
+        "orderNumber": "PO-004",
+        "vendor": "Lowe's Pro",
+        "totalAmount": 4125.00,
+        "savings": 412.50,
+        "propertyName": "Garden View Plaza",
+        "date": "2025-06-28T09:45:00Z",
+        "batchedAt": "2025-06-28T10:30:00Z"
+      },
+      {
+        "id": "po-005",
+        "orderNumber": "PO-005",
+        "vendor": "Supply Works",
+        "totalAmount": 3900.00,
+        "savings": 390.00,
+        "propertyName": "Riverside Complex",
+        "date": "2025-06-28T10:00:00Z",
+        "batchedAt": "2025-06-28T10:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": "batch-002",
+    "batchNumber": "BP-002",
+    "status": "Viewed",
+    "createdAt": "2025-06-29T14:20:00Z",
+    "sentAt": "2025-06-29T14:25:00Z",
+    "viewedAt": "2025-06-30T09:15:00Z",
+    "scheduledFor": null,
+    "recipientEmail": "finance@company.com",
+    "total": 28450.75,
+    "savings": 2845.08,
+    "progress": 100,
+    "pos": [
+      {
+        "id": "po-006",
+        "orderNumber": "PO-006",
+        "vendor": "Ferguson",
+        "totalAmount": 5200.00,
+        "savings": 520.00,
+        "propertyName": "Sunset Towers",
+        "date": "2025-06-29T13:00:00Z",
+        "batchedAt": "2025-06-29T14:20:00Z"
+      },
+      {
+        "id": "po-007",
+        "orderNumber": "PO-007",
+        "vendor": "Home Depot Pro",
+        "totalAmount": 3750.25,
+        "savings": 375.03,
+        "propertyName": "Maple Street Apartments",
+        "date": "2025-06-29T13:15:00Z",
+        "batchedAt": "2025-06-29T14:20:00Z"
+      },
+      {
+        "id": "po-008",
+        "orderNumber": "PO-008",
+        "vendor": "Plumbing Supply Co",
+        "totalAmount": 6800.00,
+        "savings": 680.00,
+        "propertyName": "Downtown Lofts",
+        "date": "2025-06-29T13:30:00Z",
+        "batchedAt": "2025-06-29T14:20:00Z"
+      },
+      {
+        "id": "po-009",
+        "orderNumber": "PO-009",
+        "vendor": "Electrical Depot",
+        "totalAmount": 4325.50,
+        "savings": 432.55,
+        "propertyName": "Park View Residences",
+        "date": "2025-06-29T13:45:00Z",
+        "batchedAt": "2025-06-29T14:20:00Z"
+      },
+      {
+        "id": "po-010",
+        "orderNumber": "PO-010",
+        "vendor": "HVAC Solutions",
+        "totalAmount": 8375.00,
+        "savings": 837.50,
+        "propertyName": "Westside Commons",
+        "date": "2025-06-29T14:00:00Z",
+        "batchedAt": "2025-06-29T14:20:00Z"
+      }
+    ]
+  },
+  {
+    "id": "batch-003",
+    "batchNumber": "BP-003",
+    "status": "Scheduled",
+    "createdAt": "2025-06-30T16:45:00Z",
+    "sentAt": null,
+    "viewedAt": null,
+    "scheduledFor": "2025-07-01T09:00:00Z",
+    "recipientEmail": "manager@company.com",
+    "total": 12875.25,
+    "savings": 1287.53,
+    "progress": 0,
+    "pos": [
+      {
+        "id": "po-011",
+        "orderNumber": "PO-011",
+        "vendor": "Building Supply Plus",
+        "totalAmount": 2950.00,
+        "savings": 295.00,
+        "propertyName": "Highland Apartments",
+        "date": "2025-06-30T15:00:00Z",
+        "batchedAt": "2025-06-30T16:45:00Z"
+      },
+      {
+        "id": "po-012",
+        "orderNumber": "PO-012",
+        "vendor": "Pro Hardware",
+        "totalAmount": 1875.75,
+        "savings": 187.58,
+        "propertyName": "Cedar Grove",
+        "date": "2025-06-30T15:15:00Z",
+        "batchedAt": "2025-06-30T16:45:00Z"
+      },
+      {
+        "id": "po-013",
+        "orderNumber": "PO-013",
+        "vendor": "Industrial Supply",
+        "totalAmount": 4200.50,
+        "savings": 420.05,
+        "propertyName": "Brookside Condos",
+        "date": "2025-06-30T15:30:00Z",
+        "batchedAt": "2025-06-30T16:45:00Z"
+      },
+      {
+        "id": "po-014",
+        "orderNumber": "PO-014",
+        "vendor": "Quick Fix Supply",
+        "totalAmount": 3849.00,
+        "savings": 384.90,
+        "propertyName": "Valley View Homes",
+        "date": "2025-06-30T15:45:00Z",
+        "batchedAt": "2025-06-30T16:45:00Z"
+      }
+    ]
+  },
+  {
+    "id": "batch-004",
+    "batchNumber": "BP-004",
+    "status": "Viewed",
+    "createdAt": "2025-06-28T11:30:00Z",
+    "sentAt": "2025-06-28T11:35:00Z",
+    "viewedAt": "2025-06-28T16:20:00Z",
+    "scheduledFor": null,
+    "recipientEmail": "accounting@company.com",
+    "total": 18920.00,
+    "savings": 1892.00,
+    "progress": 100,
+    "pos": [
+      {
+        "id": "po-015",
+        "orderNumber": "PO-015",
+        "vendor": "Master Supply",
+        "totalAmount": 6500.00,
+        "savings": 650.00,
+        "propertyName": "Northgate Plaza",
+        "date": "2025-06-28T10:00:00Z",
+        "batchedAt": "2025-06-28T11:30:00Z"
+      },
+      {
+        "id": "po-016",
+        "orderNumber": "PO-016",
+        "vendor": "Contractor's Choice",
+        "totalAmount": 4720.00,
+        "savings": 472.00,
+        "propertyName": "Southside Gardens",
+        "date": "2025-06-28T10:15:00Z",
+        "batchedAt": "2025-06-28T11:30:00Z"
+      },
+      {
+        "id": "po-017",
+        "orderNumber": "PO-017",
+        "vendor": "Trade Supply",
+        "totalAmount": 3850.00,
+        "savings": 385.00,
+        "propertyName": "East End Towers",
+        "date": "2025-06-28T10:30:00Z",
+        "batchedAt": "2025-06-28T11:30:00Z"
+      },
+      {
+        "id": "po-018",
+        "orderNumber": "PO-018",
+        "vendor": "Premier Hardware",
+        "totalAmount": 3850.00,
+        "savings": 385.00,
+        "propertyName": "Westbrook Commons",
+        "date": "2025-06-28T10:45:00Z",
+        "batchedAt": "2025-06-28T11:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": "batch-005",
+    "batchNumber": "BP-005",
+    "status": "Viewed",
+    "createdAt": "2025-06-29T08:15:00Z",
+    "sentAt": "2025-06-29T08:20:00Z",
+    "viewedAt": "2025-06-30T10:45:00Z",
+    "scheduledFor": null,
+    "recipientEmail": "finance@company.com",
+    "total": 31250.80,
+    "savings": 3125.08,
+    "progress": 100,
+    "pos": [
+      {
+        "id": "po-019",
+        "orderNumber": "PO-019",
+        "vendor": "Mega Supply",
+        "totalAmount": 8750.00,
+        "savings": 875.00,
+        "propertyName": "Grand Central Plaza",
+        "date": "2025-06-29T07:00:00Z",
+        "batchedAt": "2025-06-29T08:15:00Z"
+      },
+      {
+        "id": "po-020",
+        "orderNumber": "PO-020",
+        "vendor": "Elite Hardware",
+        "totalAmount": 6425.30,
+        "savings": 642.53,
+        "propertyName": "Royal Gardens",
+        "date": "2025-06-29T07:15:00Z",
+        "batchedAt": "2025-06-29T08:15:00Z"
+      },
+      {
+        "id": "po-021",
+        "orderNumber": "PO-021",
+        "vendor": "Superior Supply",
+        "totalAmount": 7125.50,
+        "savings": 712.55,
+        "propertyName": "Crown Heights",
+        "date": "2025-06-29T07:30:00Z",
+        "batchedAt": "2025-06-29T08:15:00Z"
+      },
+      {
+        "id": "po-022",
+        "orderNumber": "PO-022",
+        "vendor": "Professional Supply",
+        "totalAmount": 8950.00,
+        "savings": 895.00,
+        "propertyName": "Executive Suites",
+        "date": "2025-06-29T07:45:00Z",
+        "batchedAt": "2025-06-29T08:15:00Z"
+      }
+    ]
+  }
+] 

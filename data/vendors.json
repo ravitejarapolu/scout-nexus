@@ -1,0 +1,22 @@
+{
+    "vendors": [
+
+        {
+            "id": "v1",
+            "name": "Chadwell Supply",
+            "rating": 4.8
+        },
+        {
+            "id": "v2",
+            "name": "Sherwin-Williams",
+            "rating": 4.7
+        },
+        {
+            "id": "v3",
+            "name": "PPG",
+            "rating": 4.5
+        }
+
+       
+    ]
+}

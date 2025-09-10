@@ -1,0 +1,447 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["fullTextSearchPostgres"]
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model PurchaseOrder {
+  id             String     @id @default(dbgenerated("('cm'::text || substr(replace((uuid_generate_v4())::text, '-'::text, ''::text), 1, 24))")) @db.VarChar
+  date           DateTime   @default(now()) @db.Timestamptz(6)
+  totalAmount    Int        @default(0)
+  vendor         String     @default("Chadwell Supply") @db.VarChar
+  items          Int        @default(0)
+  propertyId     String     @default("16") @db.VarChar
+  propertyName   String     @default("A") @db.VarChar
+  createdBy      String     @db.VarChar
+  lastUpdated    DateTime   @default(now()) @updatedAt @db.Timestamptz(6)
+  approvedBy     String?    @db.VarChar
+  notes          String?
+  company        String     @default("CLK MULTIFAMILY MANAGEMENT") @db.VarChar
+  wtn            String?    @db.VarChar
+  orderNumber    String     @unique @db.VarChar
+  orderDate      DateTime   @db.Timestamptz(6)
+  reportDate     DateTime?  @db.Timestamptz(6)
+  orderStatus    String     @default("Draft") @map("status") @db.VarChar
+  orderedBy      String     @db.VarChar
+  supplier       String     @db.VarChar
+  ledgerType     String?    @db.VarChar
+  subtotal       Int
+  shipping       Int
+  tax            Int
+  grandTotal     Int
+  buyerNotes     String?
+  mirn           String?    @db.VarChar
+  orderRouting   Json
+  orderHistory   Json
+  invoiceDetails Json
+  shippingInfo   Json
+  propertyInfo   Json
+  supplierInfo   Json
+  is_deleted     Boolean    @default(false)
+  createdAt      DateTime   @default(now()) @db.Timestamptz(6)
+  updatedAt      DateTime   @default(now()) @updatedAt @db.Timestamptz(6)
+  batchId        String?    @db.VarChar
+  sentAt         DateTime?  @db.Timestamptz(6)
+  viewedAt       DateTime?  @db.Timestamptz(6)
+  scheduledAt    DateTime?  @db.Timestamptz(6)
+  recipientEmail String?    @db.VarChar
+  savings        Int        @default(0)
+  lineItems      LineItem[]
+  batch          Batch?     @relation(fields: [batchId], references: [id])
+
+  @@index([createdBy])
+  @@index([is_deleted])
+  @@index([orderDate])
+  @@index([orderNumber])
+  @@index([orderStatus])
+  @@index([batchId])
+}
+
+model LineItem {
+  id              String        @id @default(dbgenerated("('cm'::text || substr(replace((uuid_generate_v4())::text, '-'::text, ''::text), 1, 24))")) @db.VarChar
+  purchaseOrderId String        @db.VarChar
+  sku             String        @default("") @db.VarChar
+  price           Int           @default(0)
+  description     String        @default("") @db.VarChar
+  uom             String        @default("EA") @db.VarChar
+  glcode          String        @db.VarChar
+  glDescription   String        @db.VarChar
+  unitNumber      String        @default("1") @db.VarChar
+  non_taxable     Boolean       @default(true)
+  quantity        Int           @default(1)
+  is_deleted      Boolean       @default(false)
+  createdAt       DateTime      @default(now()) @db.Timestamptz(6)
+  updatedAt       DateTime      @default(now()) @updatedAt @db.Timestamptz(6)
+  purchaseOrder   PurchaseOrder @relation(fields: [purchaseOrderId], references: [id], onDelete: Cascade)
+
+  @@index([is_deleted])
+  @@index([purchaseOrderId])
+  @@index([sku])
+}
+
+model Product {
+  id             String   @id @default(dbgenerated("('cm'::text || substr(replace((uuid_generate_v4())::text, '-'::text, ''::text), 1, 24))")) @db.VarChar
+  sku            String   @unique @db.VarChar
+  name           String   @db.VarChar
+  price          Int
+  category       String?  @db.VarChar
+  shippingInfo   String?
+  orderFrequency String?  @db.VarChar
+  uom            String   @default("EA") @db.VarChar
+  vendor         String?  @default("Chadwell Supply") @db.VarChar
+  stockStatus    String?  @db.VarChar
+  stockLevel     Int?
+  rating         Decimal? @db.Decimal(3, 2)
+  isRecommended  Boolean  @default(false)
+  image          String?  @db.VarChar
+  description    String?
+  brand          String?  @db.VarChar
+  url            String?  @db.VarChar
+  is_deleted     Boolean  @default(false)
+  createdAt      DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt      DateTime @default(now()) @updatedAt @db.Timestamptz(6)
+  shippingDays   Int?
+
+  @@index([category], map: "product_category_idx")
+  @@index([vendor], map: "product_vendor_idx")
+  @@index([price], map: "product_price_idx")
+  @@index([sku], map: "product_sku_idx")
+  @@index([is_deleted], map: "product_deleted_idx")
+}
+
+model Batch {
+  id             String          @id @default(dbgenerated("('cm'::text || substr(replace((uuid_generate_v4())::text, '-'::text, ''::text), 1, 24))")) @db.VarChar
+  status         String          @default("Scheduled") @db.VarChar
+  createdAt      DateTime        @default(now()) @db.Timestamptz(6)
+  updatedAt      DateTime        @default(now()) @updatedAt @db.Timestamptz(6)
+  sentAt         DateTime?       @db.Timestamptz(6)
+  viewedAt       DateTime?       @db.Timestamptz(6)
+  scheduledAt    DateTime?       @db.Timestamptz(6)
+  name           String          @db.VarChar
+  recipientEmail String?         @db.VarChar
+  poCount        Int
+  totalSavings   Int
+  totalValue     Int
+  purchaseOrders PurchaseOrder[]
+
+  @@index([status])
+}
+
+model Organization {
+  id                   String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name                 String
+  createdAt            DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime        @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  isActive             Boolean         @default(true) @map("is_active")
+  workOSOrgId          String?         @map("work_os_org_id")
+  glCodesSyncStatus    String          @default("idle") @map("gl_codes_sync_status") @db.VarChar
+  lastGlCodesSyncAt    DateTime?       @map("last_gl_codes_sync_at") @db.Timestamptz(6)
+  apiCredentials       ApiCredential[]
+  glAccounts           GlAccount[]
+  properties           Property[]
+  syncLogs             SyncLog[]
+
+  @@index([name])
+  @@index([isActive], map: "idx_organizations_is_active")
+  @@index([glCodesSyncStatus], map: "idx_organizations_gl_codes_sync_status")
+  @@map("organizations")
+}
+
+model ApiCredential {
+  id             String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  organizationId String       @map("organization_id") @db.Uuid
+  credentialName String       @default("default") @map("credential_name")
+  apikeyEnt      String       @map("apikey_ent")
+  apikeyAcc      String       @map("apikey_acc")
+  userId         String       @map("user_id")
+  userPass       String       @map("user_pass")
+  companyId      String       @map("company_id")
+  pmcid          String
+  providerId     String       @map("provider_id")
+  isActive       Boolean      @default(true) @map("is_active")
+  lastUsedAt     DateTime?    @map("last_used_at") @db.Timestamptz(6)
+  expiresAt      DateTime?    @map("expires_at") @db.Timestamptz(6)
+  createdAt      DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime     @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  @@index([organizationId], map: "idx_api_credentials_organization_id")
+  @@index([isActive], map: "idx_api_credentials_is_active")
+  @@index([credentialName], map: "idx_api_credentials_credential_name")
+  @@map("api_credentials")
+}
+
+model Property {
+  id             String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  organizationId String        @map("organization_id") @db.Uuid
+  rpId           String?        @map("rp_id")
+  siteId         String        @map("site_id")
+  locationId     String        @map("location_id")
+  propertyName   String        @map("property_name")
+  adr1           String?
+  adr2           String?
+  city           String?
+  state          String?
+  zip            String?
+  county         String?
+  country        String?       @default("US")
+  createdAt      DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime      @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  isActive       Boolean       @default(true) @map("is_active")
+  lastSyncAt     DateTime?     @map("last_sync_at") @db.Timestamptz(6) @default(now())
+  syncStatus     String        @default("idle") @map("sync_status") @db.VarChar
+  lastBudgetSyncAt DateTime?   @map("last_budget_sync_at") @db.Timestamptz(6) @default(now())
+  budgetSyncStatus String      @default("idle") @map("budget_sync_status") @db.VarChar
+  actualSpend    ActualSpend[]
+  budgetData     BudgetData[]
+  buildings      Building[]
+  floorplans     Floorplan[] 
+  organization   Organization  @relation(fields: [organizationId], references: [id])
+  syncLogs       SyncLog[]
+  units          Unit[]
+  userProperties UserProperty[]
+
+  @@index([organizationId], map: "idx_properties_organization_id")
+  @@index([locationId], map: "idx_properties_location_id")
+  @@index([siteId], map: "idx_properties_site_id")
+  @@index([isActive], map: "idx_properties_is_active")
+  @@index([propertyName], map: "idx_properties_property_name")
+  @@index([syncStatus], map: "idx_properties_sync_status")
+  @@index([budgetSyncStatus], map: "idx_properties_budget_sync_status")
+  @@map("properties")
+}
+
+model Building {
+  id                String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  propertyId        String   @map("property_id") @db.Uuid
+  buildingId        String   @map("building_id")
+  buildingNumber    String?  @map("building_number")
+  buildingName      String?  @map("building_name")
+  adr1              String?
+  adr2              String?
+  city              String?
+  state             String?
+  zip               String?
+  county            String?
+  country           String?  @default("US")
+  totalUnits        Int      @default(0) @map("total_units")
+  totalGrossSqft    Decimal? @map("total_gross_sqft")
+  totalRentableSqft Decimal? @map("total_rentable_sqft")
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  property          Property @relation(fields: [propertyId], references: [id])
+
+  @@index([propertyId], map: "idx_buildings_property_id")
+  @@index([buildingId], map: "idx_buildings_building_id")
+  @@index([buildingNumber], map: "idx_buildings_building_number")
+  @@map("buildings")
+}
+
+model Floorplan {
+  id                  String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  propertyId          String   @map("property_id") @db.Uuid
+  buildingId          String?  @map("building_id")
+  floorplanId         String   @map("floorplan_id")
+  floorplanName       String?  @map("floorplan_name")
+  typicalGrossSqft    Decimal? @map("typical_gross_sqft")
+  typicalRentableSqft Decimal? @map("typical_rentable_sqft")
+  unitCount           Int      @default(0) @map("unit_count")
+  createdAt           DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  property            Property @relation(fields: [propertyId], references: [id])
+
+  @@index([propertyId], map: "idx_floorplans_property_id")
+  @@index([floorplanId], map: "idx_floorplans_floorplan_id")
+  @@index([buildingId], map: "idx_floorplans_building_id")
+  @@map("floorplans")
+}
+
+model Unit {
+  id                       String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  propertyId               String    @map("property_id") @db.Uuid
+  siteId                   String?   @map("site_id")
+  unitId                   String    @map("unit_id")
+  unitNumber               String    @map("unit_number")
+  unitDescription          String?   @map("unit_description")
+  buildingId               String?   @map("building_id")
+  buildingNumber           String?   @map("building_number")
+  buildingName             String?   @map("building_name")
+  floorplanId              String?   @map("floorplan_id")
+  floorplanName            String?   @map("floorplan_name")
+  adr1                     String?
+  adr2                     String?
+  city                     String?
+  state                    String?
+  zip                      String?
+  county                   String?
+  country                  String?   @default("US")
+  grossSqft                Decimal?  @map("gross_sqft")
+  rentableSqft             Decimal?  @map("rentable_sqft")
+  mobility                 Boolean   @default(false)
+  hearing                  Boolean   @default(false)
+  vision                   Boolean   @default(false)
+  vacant                   Boolean   @default(false)
+  available                Boolean   @default(false)
+  availableDate            DateTime? @map("available_date") @db.Timestamptz(6)
+  unitDeleted              Boolean   @default(false) @map("unit_deleted")
+  deathOnPremise           Boolean   @default(false) @map("death_on_premise")
+  dateOfDeath              DateTime? @map("date_of_death") @db.Timestamptz(6)
+  deathNotes               String?   @map("death_notes")
+  parcelId                 String?   @map("parcel_id")
+  unitDesignationId        String?   @map("unit_designation_id")
+  unitDesignationName      String?   @map("unit_designation_name")
+  unitDesignationGroupName String?   @map("unit_designation_group_name")
+  notes                    String?
+  picUnitNumber            String?   @map("pic_unit_number")
+  buildingEntranceNumber   String?   @map("building_entrance_number")
+  marketRent               Decimal?  @map("market_rent")
+  reasonNotAvailable       String?   @map("reason_not_available")
+  unitMadeReadyDate        DateTime? @map("unit_made_ready_date") @db.Timestamptz(6)
+  unitExpectedMoveinDate   DateTime? @map("unit_expected_movein_date") @db.Timestamptz(6)
+  onNoticeForDate          DateTime? @map("on_notice_for_date") @db.Timestamptz(6)
+  maximumOccs              Int?      @map("maximum_occs")
+  unitReserved             Boolean   @default(false) @map("unit_reserved")
+  propertyNumber           String?   @map("property_number")
+  fpReportUnitOccupancy    Boolean   @default(true) @map("fp_report_unit_occupancy")
+  unitHoldStatus           Boolean   @default(false) @map("unit_hold_status")
+  unitHoldUntil            DateTime? @map("unit_hold_until") @db.Timestamptz(6)
+  createdAt                DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt                DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  syncDate                 DateTime  @map("sync_date") @db.Date
+  rawData                  Json?     @map("raw_data")
+  property                 Property  @relation(fields: [propertyId], references: [id])
+
+  @@unique([propertyId, unitNumber, unitId])
+  @@index([propertyId], map: "idx_units_property_id")
+  @@index([unitId], map: "idx_units_unit_id")
+  @@index([unitNumber], map: "idx_units_unit_number")
+  @@index([buildingId], map: "idx_units_building_id")
+  @@index([floorplanId], map: "idx_units_floorplan_id")
+  @@index([syncDate], map: "idx_units_sync_date")
+  @@index([available], map: "idx_units_available")
+  @@index([vacant], map: "idx_units_vacant")
+  @@index([unitDesignationId], map: "idx_units_unit_designation_id")
+  @@index([marketRent], map: "idx_units_market_rent")
+  @@index([maximumOccs], map: "idx_units_maximum_occs")
+  @@index([propertyId, unitNumber, unitId], map: "idx_units_unique_business_key")
+  @@map("units")
+}
+
+model GlAccount {
+  id             String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  organizationId String        @map("organization_id") @db.Uuid
+  glCode         String        @map("gl_code")@unique
+  glName         String?       @map("gl_name")
+  glTitle        String?       @map("gl_title")
+  createdAt      DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  actualSpend    ActualSpend[]
+  budgetData     BudgetData[]
+  organization   Organization  @relation(fields: [organizationId], references: [id])
+
+  @@unique([organizationId, glCode], map: "idx_gl_accounts_org_code")
+  @@index([organizationId], map: "idx_gl_accounts_organization_id")
+  @@index([glCode], map: "idx_gl_accounts_gl_code")
+  @@map("gl_accounts")
+}
+
+model BudgetData {
+  id           String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  propertyId   String     @map("property_id") @db.Uuid
+  glAccountId  String     @map("gl_account_id") @db.Uuid
+  periodType   PeriodType @map("period_type")
+  periodStart  DateTime   @map("period_start") @db.Date
+  periodEnd    DateTime   @map("period_end") @db.Date
+  budgetAmount Decimal?   @map("budget_amount")
+  createdAt    DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  syncDate     DateTime   @map("sync_date") @db.Date
+  glAccount    GlAccount  @relation(fields: [glAccountId], references: [id])
+  property     Property   @relation(fields: [propertyId], references: [id])
+
+  @@unique([propertyId, glAccountId, periodType], map: "budget_data_property_gl_period_unique")
+  @@index([propertyId], map: "idx_budget_data_property_id")
+  @@index([glAccountId], map: "idx_budget_data_gl_account_id")
+  @@index([periodType], map: "idx_budget_data_period_type")
+  @@index([periodStart], map: "idx_budget_data_period_start")
+  @@index([syncDate], map: "idx_budget_data_sync_date")
+  @@map("budget_data")
+}
+
+model ActualSpend {
+  id           String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  propertyId   String     @map("property_id") @db.Uuid
+  glAccountId  String     @map("gl_account_id") @db.Uuid
+  periodType   PeriodType @map("period_type")
+  periodStart  DateTime   @map("period_start") @db.Date
+  periodEnd    DateTime   @map("period_end") @db.Date
+  actualAmount Decimal?   @map("actual_amount")
+  createdAt    DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  syncDate     DateTime   @map("sync_date") @db.Date
+  glAccount    GlAccount  @relation(fields: [glAccountId], references: [id])
+  property     Property   @relation(fields: [propertyId], references: [id])
+
+  @@unique([propertyId, glAccountId, periodType], map: "actual_spend_property_gl_period_unique")
+  @@index([propertyId], map: "idx_actual_spend_property_id")
+  @@index([glAccountId], map: "idx_actual_spend_gl_account_id")
+  @@index([periodType], map: "idx_actual_spend_period_type")
+  @@index([periodStart], map: "idx_actual_spend_period_start")
+  @@index([syncDate], map: "idx_actual_spend_sync_date")
+  @@map("actual_spend")
+}
+
+model SyncLog {
+  id               String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  organizationId   String       @map("organization_id") @db.Uuid
+  propertyId       String?      @map("property_id") @db.Uuid
+  syncType         String       @map("sync_type")
+  status           SyncStatus
+  message          String?
+  errorDetails     Json?        @map("error_details")
+  recordsProcessed Int          @default(0) @map("records_processed")
+  durationMs       Int?         @map("duration_ms")
+  createdAt        DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  organization     Organization @relation(fields: [organizationId], references: [id])
+  property         Property?    @relation(fields: [propertyId], references: [id])
+
+  @@index([organizationId], map: "idx_sync_logs_organization_id")
+  @@index([propertyId], map: "idx_sync_logs_property_id")
+  @@index([syncType], map: "idx_sync_logs_sync_type")
+  @@index([status], map: "idx_sync_logs_status")
+  @@index([createdAt], map: "idx_sync_logs_created_at")
+  @@map("sync_logs")
+}
+
+enum PeriodType {
+  monthly
+  ytd
+}
+
+enum SyncStatus {
+  started
+  success
+  error
+  warning
+}
+
+model UserProperty {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId       String   @map("user_id") @db.VarChar
+  propertyId   String   @map("property_id") @db.Uuid
+  assignedBy   String   @map("assigned_by") @db.VarChar
+  assignedAt   DateTime @default(now()) @map("assigned_at") @db.Timestamptz(6)
+  isActive     Boolean  @default(true) @map("is_active")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  
+  property     Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, propertyId])
+  @@index([userId], map: "idx_user_properties_user_id")
+  @@index([propertyId], map: "idx_user_properties_property_id")
+  @@index([isActive], map: "idx_user_properties_is_active")
+  @@map("user_properties")
+}
